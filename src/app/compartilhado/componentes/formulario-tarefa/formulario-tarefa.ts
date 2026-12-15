@@ -3,7 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { Prioridade } from '../../../nucleo/modelos/tipos';
 import type { NovaTarefa } from '../../../nucleo/modelos/tipos';
 import { ROTULO_PRIORIDADE } from '../../../nucleo/utils/rotulos';
-import { ehDataISO, normalizarEtiquetas, validarTitulo } from '../../../nucleo/utils/tarefas';
+import {
+  ehDataISO,
+  normalizarEtiquetas,
+  validarEstimativa,
+  validarTitulo,
+} from '../../../nucleo/utils/tarefas';
 
 @Component({
   selector: 'app-formulario-tarefa',
@@ -17,7 +22,9 @@ export class FormularioTarefa {
   protected readonly prioridade = signal(Prioridade.Media);
   protected readonly prazo = signal('');
   protected readonly etiquetas = signal('');
+  protected readonly estimativa = signal<number | null>(null);
   protected readonly erro = signal<string | null>(null);
+  protected readonly erroEstimativa = signal<string | null>(null);
 
   protected readonly prioridades = [Prioridade.Alta, Prioridade.Media, Prioridade.Baixa].map(
     (valor) => ({ valor, rotulo: ROTULO_PRIORIDADE[valor] }),
@@ -32,12 +39,19 @@ export class FormularioTarefa {
       return;
     }
 
+    const estimativa = validarEstimativa(this.estimativa());
+    if (!estimativa.ok) {
+      this.erroEstimativa.set(estimativa.erro);
+      return;
+    }
+
     const prazo = this.prazo();
     this.criar.emit({
       titulo: titulo.valor,
       prioridade: this.prioridade(),
       prazo: ehDataISO(prazo) ? prazo : null,
       etiquetas: normalizarEtiquetas(this.etiquetas()),
+      estimativaMin: estimativa.valor,
     });
     this.limpar();
   }
@@ -46,6 +60,8 @@ export class FormularioTarefa {
     this.titulo.set('');
     this.prazo.set('');
     this.etiquetas.set('');
+    this.estimativa.set(null);
     this.erro.set(null);
+    this.erroEstimativa.set(null);
   }
 }

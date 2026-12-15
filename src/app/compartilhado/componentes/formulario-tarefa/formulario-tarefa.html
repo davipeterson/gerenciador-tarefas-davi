@@ -1,5 +1,5 @@
-<form class="grid gap-4 md:grid-cols-4" novalidate (submit)="enviar($event)">
-  <div class="md:col-span-4">
+<form class="grid gap-4 md:grid-cols-5" novalidate (submit)="enviar($event)">
+  <div class="md:col-span-5">
     <label class="rotulo" for="campo-titulo">título</label>
     <input
       id="campo-titulo"
@@ -44,6 +44,28 @@
       placeholder="faculdade asimov"
       [(ngModel)]="etiquetas"
     />
+  </div>
+
+  <div>
+    <label class="rotulo" for="campo-estimativa">estimativa (min)</label>
+    <input
+      id="campo-estimativa"
+      name="estimativa"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      max="1440"
+      class="campo"
+      placeholder="90"
+      aria-describedby="erro-estimativa"
+      [attr.aria-invalid]="erroEstimativa() ? 'true' : null"
+      [(ngModel)]="estimativa"
+    />
+    <p id="erro-estimativa" class="mt-2 text-apoio texto-erro" role="alert">
+      @if (erroEstimativa(); as mensagem) {
+        {{ mensagem }}
+      }
+    </p>
   </div>
 
   <div class="flex items-end">

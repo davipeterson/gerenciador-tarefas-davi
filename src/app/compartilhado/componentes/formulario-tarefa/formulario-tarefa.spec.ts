@@ -44,6 +44,7 @@ describe('FormularioTarefa', () => {
         prioridade: Prioridade.Media,
         prazo: '2026-12-15',
         etiquetas: ['asimov', 'faculdade'],
+        estimativaMin: null,
       },
     ]);
   });
@@ -72,5 +73,28 @@ describe('FormularioTarefa', () => {
     await fixture.whenStable();
 
     expect(campo(elemento, 'campo-titulo').value).toBe('');
+  });
+
+  it('emite a estimativa digitada em minutos', async () => {
+    const { elemento, emitidos } = await montar();
+
+    await digitar(campo(elemento, 'campo-titulo'), 'Estudar rotas');
+    await digitar(campo(elemento, 'campo-estimativa'), '90');
+    elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
+
+    expect(emitidos[0]?.estimativaMin).toBe(90);
+  });
+
+  it('não emite com estimativa fora do intervalo e mostra o erro', async () => {
+    const { fixture, elemento, emitidos } = await montar();
+
+    await digitar(campo(elemento, 'campo-titulo'), 'Estudar rotas');
+    await digitar(campo(elemento, 'campo-estimativa'), '2000');
+    elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+
+    expect(emitidos).toHaveLength(0);
+    expect(campo(elemento, 'campo-estimativa').getAttribute('aria-invalid')).toBe('true');
+    expect(elemento.querySelector('#erro-estimativa')?.textContent.trim()).not.toBe('');
   });
 });

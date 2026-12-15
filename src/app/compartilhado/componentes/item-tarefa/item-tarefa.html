@@ -35,6 +35,9 @@
     } @else {
       <app-selo-prazo [prazo]="tarefa.prazo" />
     }
+    @if (tarefa.estimativaMin !== null) {
+      <span>{{ tarefa.estimativaMin | duracao }}</span>
+    }
     <span>{{ rotuloPrioridade[tarefa.prioridade] }}</span>
   </p>
 
