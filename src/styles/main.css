@@ -65,6 +65,10 @@
   @apply text-vermelho-700 dark:text-vermelho-400;
 }
 
+@utility barra-preenchimento {
+  @apply bg-roxo-800 dark:bg-roxo-300;
+}
+
 @utility borda-linha {
   @apply border-papel-400 dark:border-carvao-800;
 }
