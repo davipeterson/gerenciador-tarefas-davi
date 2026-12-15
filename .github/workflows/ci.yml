@@ -46,4 +46,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -- --base-href /
+      - name: Criar uma pasta por rota medida (o servidor do Lighthouse e estatico)
+        run: |
+          pasta=dist/gerenciador-tarefas-davi/browser
+          for rota in tarefas semana; do
+            mkdir -p "$pasta/$rota"
+            cp "$pasta/index.html" "$pasta/$rota/index.html"
+          done
       - run: npx @lhci/cli@0.14 autorun
