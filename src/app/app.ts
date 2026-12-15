@@ -11,5 +11,6 @@ import { RouterOutlet } from '@angular/router';
     </main>
     <router-outlet />
   `,
+  host: { class: 'block min-h-dvh' },
 })
 export class App {}
