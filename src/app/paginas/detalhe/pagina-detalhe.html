@@ -1,0 +1,55 @@
+<div class="mx-auto grid max-w-4xl gap-8 px-pagina py-12">
+  <a class="font-mono text-detalhe texto-suave no-underline hover:underline" routerLink="/tarefas">
+    ← voltar para a lista
+  </a>
+
+  @if (tarefa; as t) {
+    <header>
+      <h1 class="titulo-display text-titulo break-words" [class.line-through]="t.concluida">
+        {{ t.titulo }}
+      </h1>
+    </header>
+
+    <dl class="grid gap-x-8 border-t borda-linha md:grid-cols-[10rem_1fr]">
+      <dt class="rotulo mb-0 border-b borda-linha py-4">status</dt>
+      <dd class="border-b borda-linha py-4">{{ t.concluida ? 'concluída' : 'pendente' }}</dd>
+
+      <dt class="rotulo mb-0 border-b borda-linha py-4">prioridade</dt>
+      <dd class="border-b borda-linha py-4">{{ rotuloPrioridade[t.prioridade] }}</dd>
+
+      <dt class="rotulo mb-0 border-b borda-linha py-4">prazo</dt>
+      <dd class="flex items-center gap-4 border-b borda-linha py-4">
+        @if (t.prazo; as prazo) {
+          <span>{{ formatarData(prazo) }}</span>
+        }
+        <app-selo-prazo [prazo]="t.prazo" />
+      </dd>
+
+      <dt class="rotulo mb-0 border-b borda-linha py-4">etiquetas</dt>
+      <dd class="border-b borda-linha py-4 font-mono">
+        @for (etiqueta of t.etiquetas; track etiqueta) {
+          <span class="mr-3">#{{ etiqueta }}</span>
+        } @empty {
+          <span class="texto-suave">nenhuma</span>
+        }
+      </dd>
+
+      <dt class="rotulo mb-0 border-b borda-linha py-4">criada em</dt>
+      <dd class="border-b borda-linha py-4">{{ t.criadaEm | date: 'dd/MM/yyyy HH:mm' }}</dd>
+    </dl>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="btn btn-primario" (click)="alternar()">
+        {{ t.concluida ? 'reabrir tarefa' : 'concluir tarefa' }}
+      </button>
+      <button type="button" class="btn btn-contorno" (click)="remover()">remover tarefa</button>
+    </div>
+  } @else {
+    <header>
+      <h1 class="titulo-display text-titulo">Tarefa não encontrada</h1>
+    </header>
+    <p class="texto-suave">
+      Essa tarefa não existe mais. Ela pode ter sido removida ou o endereço está incorreto.
+    </p>
+  }
+</div>
