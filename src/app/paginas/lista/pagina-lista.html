@@ -67,22 +67,24 @@
       {{ visiveis().length }} de {{ store.contagem().todas }} tarefas
     </p>
 
-    <div role="list" class="border-b borda-linha">
-      @for (tarefa of visiveis(); track tarefa.id) {
-        <app-item-tarefa
-          [tarefa]="tarefa"
-          (alternar)="store.alternarStatus($event)"
-          (remover)="store.remover($event)"
-        />
-      } @empty {
-        <p class="border-t borda-linha py-8 texto-suave">
-          @if (store.contagem().todas === 0) {
-            Nenhuma tarefa ainda. Adicione a primeira no formulário acima.
-          } @else {
-            Nenhuma tarefa combina com os filtros.
-          }
-        </p>
-      }
-    </div>
+    @if (visiveis().length > 0) {
+      <div role="list" class="border-b borda-linha">
+        @for (tarefa of visiveis(); track tarefa.id) {
+          <app-item-tarefa
+            [tarefa]="tarefa"
+            (alternar)="store.alternarStatus($event)"
+            (remover)="store.remover($event)"
+          />
+        }
+      </div>
+    } @else {
+      <p class="border-y borda-linha py-8 texto-suave">
+        @if (store.contagem().todas === 0) {
+          Nenhuma tarefa ainda. Adicione a primeira no formulário acima.
+        } @else {
+          Nenhuma tarefa combina com os filtros.
+        }
+      </p>
+    }
   </section>
 </div>
