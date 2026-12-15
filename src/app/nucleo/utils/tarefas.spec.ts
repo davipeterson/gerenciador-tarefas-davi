@@ -10,6 +10,7 @@ import {
   normalizarEtiquetas,
   ordenarPorPrazo,
   ordenarPorPrioridade,
+  validarEstimativa,
   situacaoDoPrazo,
   validarTitulo,
 } from './tarefas';
@@ -91,5 +92,16 @@ describe('listas', () => {
 describe('normalizarEtiquetas', () => {
   it('aceita # e vírgulas, sem repetir', () => {
     expect(normalizarEtiquetas('#Faculdade, asimov  faculdade')).toEqual(['faculdade', 'asimov']);
+  });
+});
+
+describe('validarEstimativa', () => {
+  it('aceita sem estimativa e minutos inteiros de 1 a 1440', () => {
+    expect(validarEstimativa(null)).toEqual({ ok: true, valor: null });
+    expect(validarEstimativa(90)).toEqual({ ok: true, valor: 90 });
+  });
+
+  it('recusa zero, negativos, decimais e mais de um dia', () => {
+    for (const ruim of [0, -1, 2.5, 1441]) expect(validarEstimativa(ruim).ok).toBe(false);
   });
 });

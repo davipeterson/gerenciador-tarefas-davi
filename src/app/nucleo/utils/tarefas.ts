@@ -3,6 +3,7 @@ import type { DataISO, Prioridade, Resultado, SituacaoPrazo, Status } from '../m
 
 export const TITULO_MIN = 3;
 export const TITULO_MAX = 80;
+export const ESTIMATIVA_MAX_MIN = 1440;
 
 /** Se um novo caso for adicionado a um union e não for tratado, o código não compila. */
 export function garantirExaustivo(valor: never): never {
@@ -14,6 +15,25 @@ export function validarTitulo(titulo: string): Resultado<string> {
   if (limpo.length < TITULO_MIN) return falha(`O título precisa de ao menos ${TITULO_MIN} letras.`);
   if (limpo.length > TITULO_MAX) return falha(`O título pode ter no máximo ${TITULO_MAX} letras.`);
   return sucesso(limpo);
+}
+
+export function ehEstimativa(valor: unknown): valor is number {
+  return (
+    typeof valor === 'number' &&
+    Number.isInteger(valor) &&
+    valor >= 1 &&
+    valor <= ESTIMATIVA_MAX_MIN
+  );
+}
+
+export function validarEstimativa(minutos: number | null): Resultado<number | null> {
+  if (minutos === null) return sucesso(null);
+  if (!ehEstimativa(minutos)) {
+    return falha(
+      `A estimativa deve ser um número inteiro de minutos, de 1 a ${ESTIMATIVA_MAX_MIN}.`,
+    );
+  }
+  return sucesso(minutos);
 }
 
 export function ehDataISO(valor: unknown): valor is DataISO {

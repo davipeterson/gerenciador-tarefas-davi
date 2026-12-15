@@ -22,6 +22,8 @@ export interface DadosTarefa {
   readonly status: Status;
   readonly prazo: DataISO | null;
   readonly etiquetas: readonly string[];
+  /** Tempo estimado em minutos. Sem estimativa, a tarefa fica fora do cálculo de carga. */
+  readonly estimativaMin: number | null;
   readonly criadaEm: string;
 }
 
@@ -31,6 +33,7 @@ export interface NovaTarefa {
   prioridade: Prioridade;
   prazo?: DataISO | null;
   etiquetas?: readonly string[];
+  estimativaMin?: number | null;
 }
 
 /** Resultado de uma operação que pode falhar, sem usar exceções. */

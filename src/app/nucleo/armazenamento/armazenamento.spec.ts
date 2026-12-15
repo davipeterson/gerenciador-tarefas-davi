@@ -13,6 +13,7 @@ const tarefaValida: DadosTarefa = {
   status: Status.Pendente,
   prazo: '2026-12-05',
   etiquetas: ['faculdade'],
+  estimativaMin: null,
   criadaEm: '2026-12-01T12:00:00.000Z',
 };
 
@@ -38,6 +39,8 @@ describe('ArmazenamentoLocal', () => {
       { ...tarefaValida, status: 'arquivada' },
       { ...tarefaValida, prazo: '2026-02-30' },
       { ...tarefaValida, etiquetas: [1] },
+      { ...tarefaValida, estimativaMin: 0 },
+      { ...tarefaValida, estimativaMin: 'muito' },
       'texto solto',
     ];
     localStorage.setItem(CHAVE, JSON.stringify([tarefaValida, ...invalidos]));
