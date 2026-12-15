@@ -22,7 +22,9 @@
         @if (t.prazo; as prazo) {
           <span>{{ formatarData(prazo) }}</span>
         }
-        <app-selo-prazo [prazo]="t.prazo" />
+        @if (!t.concluida) {
+          <app-selo-prazo [prazo]="t.prazo" />
+        }
       </dd>
 
       <dt class="rotulo mb-0 border-b borda-linha py-4">etiquetas</dt>
