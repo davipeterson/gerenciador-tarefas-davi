@@ -1,0 +1,88 @@
+<div class="mx-auto grid max-w-4xl gap-12 px-pagina py-12">
+  <header>
+    <h1 class="titulo-display text-titulo">Tarefas</h1>
+  </header>
+
+  <section aria-labelledby="titulo-nova">
+    <h2 id="titulo-nova" class="titulo-secao mb-6">nova-tarefa</h2>
+    <app-formulario-tarefa (criar)="criar($event)" />
+  </section>
+
+  <section aria-labelledby="titulo-lista">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 id="titulo-lista" class="titulo-secao">lista</h2>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          class="btn btn-contorno h-9 text-detalhe disabled:opacity-40"
+          aria-keyshortcuts="Control+Z"
+          [disabled]="!store.podeDesfazer()"
+          (click)="store.desfazer()"
+        >
+          desfazer
+        </button>
+        <button
+          type="button"
+          class="btn btn-contorno h-9 text-detalhe disabled:opacity-40"
+          aria-keyshortcuts="Control+Shift+Z"
+          [disabled]="!store.podeRefazer()"
+          (click)="store.refazer()"
+        >
+          refazer
+        </button>
+      </div>
+    </div>
+
+    <div class="mb-4 flex flex-wrap items-center gap-4">
+      <app-filtro-status [(valor)]="filtroStatus" [contagem]="store.contagem()" />
+      <div class="min-w-48 flex-1">
+        <label class="sr-only" for="campo-busca">Buscar tarefa pelo título</label>
+        <input
+          id="campo-busca"
+          type="search"
+          class="campo h-10 py-0"
+          autocomplete="off"
+          placeholder="buscar pelo título"
+          [(ngModel)]="busca"
+        />
+      </div>
+    </div>
+
+    @if (store.etiquetas().length > 0) {
+      <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por etiqueta">
+        @for (nome of store.etiquetas(); track nome) {
+          <button
+            type="button"
+            class="border borda-linha px-3 py-1 font-mono text-detalhe texto-suave transition-colors hover:border-current aria-pressed:bg-roxo-700 aria-pressed:text-branco"
+            [attr.aria-pressed]="etiqueta() === nome"
+            (click)="alternarEtiqueta(nome)"
+          >
+            #{{ nome }}
+          </button>
+        }
+      </div>
+    }
+
+    <p class="mb-2 font-mono text-detalhe texto-suave" aria-live="polite">
+      {{ visiveis().length }} de {{ store.contagem().todas }} tarefas
+    </p>
+
+    <div role="list" class="border-b borda-linha">
+      @for (tarefa of visiveis(); track tarefa.id) {
+        <app-item-tarefa
+          [tarefa]="tarefa"
+          (alternar)="store.alternarStatus($event)"
+          (remover)="store.remover($event)"
+        />
+      } @empty {
+        <p class="border-t borda-linha py-8 texto-suave">
+          @if (store.contagem().todas === 0) {
+            Nenhuma tarefa ainda. Adicione a primeira no formulário acima.
+          } @else {
+            Nenhuma tarefa combina com os filtros.
+          }
+        </p>
+      }
+    </div>
+  </section>
+</div>
