@@ -1,0 +1,44 @@
+@theme {
+  /* Desliga a paleta padrao do Tailwind */
+  --color-*: initial;
+  --color-branco: #fff;
+
+  /* Tema escuro */
+  --color-carvao-950: #0f0f10;
+  --color-carvao-900: #18181a;
+  --color-carvao-800: #2b2b2e;
+  --color-areia-100: #ecebe8;
+  --color-cinza-500: #8f8e8b;
+  --color-roxo-300: #b98ae6;
+  --color-vermelho-400: #f87171;
+
+  /* Tema claro */
+  --color-papel-200: #e9e8e5;
+  --color-papel-300: #dfdedb;
+  --color-papel-400: #c4c3bf;
+  --color-tinta-950: #141415;
+  --color-tinta-600: #5d5c59;
+  --color-roxo-800: #6b1fae;
+  --color-vermelho-700: #b91c1c;
+
+  /* Destaque, nos dois temas */
+  --color-roxo-700: #7e22ce;
+
+  /* Fontes */
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Tipografia */
+  --text-detalhe: 0.8125rem;
+  --text-apoio: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-lead: clamp(1.625rem, 3vw, 2.5rem);
+  --text-lead--line-height: 1.25;
+  --text-titulo: clamp(2rem, 3.4vw, 3rem);
+  --text-titulo--line-height: 0.9;
+
+  /* Layout */
+  --spacing-pagina: clamp(1.25rem, 4vw, 3.5rem);
+  --breakpoint-md: 54rem;
+}
