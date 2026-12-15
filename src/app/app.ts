@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [RouterOutlet],
+  template: `
+    <main>
+      <h1>Gerenciador de Tarefas</h1>
+      <p>Capacitação de Desktop da Asimov Jr. 2026.2</p>
+    </main>
+    <router-outlet />
+  `,
 })
-export class App {
-  protected readonly title = signal('gerenciador-tarefas-davi');
-}
+export class App {}
