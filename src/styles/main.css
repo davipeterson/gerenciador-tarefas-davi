@@ -89,6 +89,10 @@
     @apply font-display font-normal tracking-[-0.01em] uppercase;
   }
 
+  .titulo-secao {
+    @apply font-mono text-sm font-normal texto-suave before:texto-destaque before:content-['~/'];
+  }
+
   .btn {
     @apply inline-flex h-11 items-center justify-center gap-2 border px-5 font-mono text-sm transition-colors;
   }

@@ -1,0 +1,23 @@
+<header class="flex h-16 items-center justify-between gap-4 border-b borda-linha px-pagina">
+  <a class="font-mono text-sm texto-principal no-underline" routerLink="/tarefas">
+    <span class="texto-destaque">~/</span>gerenciador-tarefas
+  </a>
+
+  <div class="flex items-center gap-6">
+    <nav aria-label="Principal">
+      <ul class="flex gap-6 font-mono text-sm">
+        <li>
+          <a
+            class="texto-suave no-underline hover:texto-principal aria-[current=page]:texto-principal aria-[current=page]:underline"
+            routerLink="/tarefas"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+          >
+            tarefas
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <app-botao-tema />
+  </div>
+</header>

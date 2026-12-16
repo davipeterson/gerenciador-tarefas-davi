@@ -55,6 +55,19 @@ describe('ItemTarefa', () => {
     expect(emitidos).toEqual([`alternar:${tarefa.id}`, `remover:${tarefa.id}`]);
   });
 
+  it('não marca como atrasada uma tarefa concluída', async () => {
+    const resultado = Tarefa.criar({
+      titulo: 'Tarefa antiga',
+      prioridade: Prioridade.Baixa,
+      prazo: '2020-01-01',
+    });
+    if (!resultado.ok) throw new Error(resultado.erro);
+    const { elemento } = await montar(resultado.valor.alternarStatus());
+
+    expect(elemento.textContent).toContain('concluída');
+    expect(elemento.textContent).not.toContain('atrasada');
+  });
+
   it('descreve a ação no rótulo do checkbox conforme o status', async () => {
     const aberta = await montar(criarTarefa());
     const concluida = await montar(criarTarefa().alternarStatus());
