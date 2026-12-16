@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* dark: segue o data-tema do <html> */
+@custom-variant dark (&:where([data-tema='escuro'], [data-tema='escuro'] *));
+
+@font-face {
+  font-family: Anton;
+  src: url('../fonts/anton-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url('../fonts/geist-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url('../fonts/geist-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/geist-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/geist-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Pares de cor: tom do tema claro e do escuro */
+
+@utility superficie-fundo {
+  @apply bg-papel-200 dark:bg-carvao-950;
+}
+
+@utility superficie-elevada {
+  @apply bg-papel-300 dark:bg-carvao-900;
+}
+
+@utility texto-principal {
+  @apply text-tinta-950 dark:text-areia-100;
+}
+
+@utility texto-suave {
+  @apply text-tinta-600 dark:text-cinza-500;
+}
+
+@utility texto-destaque {
+  @apply text-roxo-800 dark:text-roxo-300;
+}
+
+@utility texto-erro {
+  @apply text-vermelho-700 dark:text-vermelho-400;
+}
+
+@utility barra-preenchimento {
+  @apply bg-roxo-800 dark:bg-roxo-300;
+}
+
+@utility borda-linha {
+  @apply border-papel-400 dark:border-carvao-800;
+}
+
+@layer base {
+  body {
+    @apply superficie-fundo font-sans text-base/relaxed texto-principal;
+  }
+
+  /* O Preflight remove o sublinhado dos links */
+  a {
+    @apply underline underline-offset-[0.25em];
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-roxo-800 dark:outline-roxo-300;
+  }
+}
+
+@layer components {
+  .titulo-display {
+    @apply font-display font-normal tracking-[-0.01em] uppercase;
+  }
+
+  .titulo-secao {
+    @apply font-mono text-sm font-normal texto-suave before:texto-destaque before:content-['~/'];
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 border px-5 font-mono text-sm transition-colors;
+  }
+
+  .btn-primario {
+    @apply border-roxo-700 bg-roxo-700 text-branco hover:border-roxo-800 hover:bg-roxo-800;
+  }
+
+  .btn-contorno {
+    @apply borda-linha texto-principal hover:border-current;
+  }
+
+  .btn-icone {
+    @apply grid size-10 place-items-center border borda-linha transition-colors hover:border-current;
+  }
+
+  .campo {
+    @apply w-full border borda-linha bg-transparent px-4 py-3 texto-principal transition-colors placeholder:texto-suave hover:border-current aria-invalid:border-vermelho-700 dark:aria-invalid:border-vermelho-400;
+  }
+
+  .rotulo {
+    @apply mb-2 block font-mono text-sm texto-suave;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 border borda-linha px-2.5 py-1 font-mono text-xs texto-suave;
+  }
+
+  .badge-ativo {
+    @apply texto-principal before:size-2 before:bg-roxo-700 before:content-[''];
+  }
+}

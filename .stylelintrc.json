@@ -1,0 +1,33 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9-]*(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+      {
+        "message": "Use o padrao BEM: bloco__elemento--modificador"
+      }
+    ],
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "theme",
+          "custom-variant",
+          "utility",
+          "apply",
+          "variant",
+          "source",
+          "reference"
+        ]
+      }
+    ],
+    "import-notation": "string",
+    "custom-property-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(--[a-z0-9-]+)?(-\\*)?$",
+      {
+        "message": "Use kebab-case; o Tailwind aceita --token--modificador e --namespace-*"
+      }
+    ],
+    "at-rule-prelude-no-invalid": null
+  }
+}

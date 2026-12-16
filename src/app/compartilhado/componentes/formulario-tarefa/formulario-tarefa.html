@@ -1,0 +1,74 @@
+<form class="grid gap-4 md:grid-cols-5" novalidate (submit)="enviar($event)">
+  <div class="md:col-span-5">
+    <label class="rotulo" for="campo-titulo">título</label>
+    <input
+      id="campo-titulo"
+      name="titulo"
+      type="text"
+      class="campo"
+      autocomplete="off"
+      placeholder="O que precisa ser feito?"
+      aria-describedby="erro-titulo"
+      [attr.aria-invalid]="erro() ? 'true' : null"
+      [(ngModel)]="titulo"
+    />
+    <p id="erro-titulo" class="mt-2 text-apoio texto-erro" role="alert">
+      @if (erro(); as mensagem) {
+        {{ mensagem }}
+      }
+    </p>
+  </div>
+
+  <div>
+    <label class="rotulo" for="campo-prioridade">prioridade</label>
+    <select id="campo-prioridade" name="prioridade" class="campo" [(ngModel)]="prioridade">
+      @for (opcao of prioridades; track opcao.valor) {
+        <option class="text-tinta-950" [ngValue]="opcao.valor">{{ opcao.rotulo }}</option>
+      }
+    </select>
+  </div>
+
+  <div>
+    <label class="rotulo" for="campo-prazo">prazo</label>
+    <input id="campo-prazo" name="prazo" type="date" class="campo" [(ngModel)]="prazo" />
+  </div>
+
+  <div>
+    <label class="rotulo" for="campo-etiquetas">etiquetas</label>
+    <input
+      id="campo-etiquetas"
+      name="etiquetas"
+      type="text"
+      class="campo"
+      autocomplete="off"
+      placeholder="faculdade asimov"
+      [(ngModel)]="etiquetas"
+    />
+  </div>
+
+  <div>
+    <label class="rotulo" for="campo-estimativa">estimativa (min)</label>
+    <input
+      id="campo-estimativa"
+      name="estimativa"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      max="1440"
+      class="campo"
+      placeholder="90"
+      aria-describedby="erro-estimativa"
+      [attr.aria-invalid]="erroEstimativa() ? 'true' : null"
+      [(ngModel)]="estimativa"
+    />
+    <p id="erro-estimativa" class="mt-2 text-apoio texto-erro" role="alert">
+      @if (erroEstimativa(); as mensagem) {
+        {{ mensagem }}
+      }
+    </p>
+  </div>
+
+  <div class="flex items-end">
+    <button type="submit" class="btn btn-primario w-full">adicionar tarefa</button>
+  </div>
+</form>

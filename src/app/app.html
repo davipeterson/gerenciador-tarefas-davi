@@ -1,0 +1,10 @@
+<a
+  class="btn btn-primario sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10"
+  href="#conteudo"
+>
+  Pular para o conteúdo
+</a>
+<app-cabecalho />
+<main id="conteudo" tabindex="-1" class="outline-none">
+  <router-outlet (activate)="focarConteudo()" />
+</main>

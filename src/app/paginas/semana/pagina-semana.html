@@ -1,0 +1,101 @@
+<div class="mx-auto grid max-w-4xl gap-12 px-pagina py-12">
+  <header>
+    <h1 class="titulo-display text-titulo">A semana cabe?</h1>
+    <p class="mt-4 max-w-prose texto-suave">
+      Cada tarefa pendente com estimativa entra nos dias a partir de hoje, na ordem do prazo, dentro
+      das horas que você tem por dia.
+    </p>
+  </header>
+
+  <p class="border-l-4 borda-linha py-2 pl-4 text-lead" role="status">
+    @if (plano().tarefas.length === 0) {
+      Nenhuma tarefa pendente tem estimativa ainda.
+    } @else if (plano().cabe) {
+      <span class="texto-destaque">Cabe.</span>
+      As {{ plano().tarefas.length }} tarefas com estimativa terminam dentro do prazo.
+    } @else {
+      <span class="texto-erro">Não cabe.</span>
+      {{ naoCabem().length }}
+      {{ naoCabem().length === 1 ? 'tarefa passa' : 'tarefas passam' }} do prazo e faltam
+      {{ faltamMin() | duracao }} no total.
+    }
+  </p>
+
+  <section aria-labelledby="titulo-dias">
+    <h2 id="titulo-dias" class="titulo-secao mb-6">proximos-7-dias</h2>
+    <ol class="grid gap-px border-y borda-linha md:grid-cols-7 md:border-x">
+      @for (dia of semana(); track dia.data) {
+        <li class="grid content-start gap-3 border-b borda-linha p-3 md:border-b-0">
+          <h3 class="font-mono text-detalhe">{{ rotuloDia(dia.data) }}</h3>
+          <app-barra-carga [alocadoMin]="dia.alocadoMin" [capacidadeMin]="dia.capacidadeMin" />
+          <ul class="grid gap-2 text-apoio">
+            @for (item of dia.itens; track item.id) {
+              <li class="break-words">
+                {{ item.titulo }}
+                <span class="font-mono text-detalhe texto-suave">{{ item.minutos | duracao }}</span>
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (naoCabem().length > 0) {
+    <section aria-labelledby="titulo-nao-cabem">
+      <h2 id="titulo-nao-cabem" class="titulo-secao mb-6">passam-do-prazo</h2>
+      <ul class="border-b borda-linha">
+        @for (tarefa of naoCabem(); track tarefa.id) {
+          <li
+            class="flex flex-wrap items-baseline justify-between gap-x-6 border-t borda-linha py-4"
+          >
+            <a [routerLink]="['/tarefas', tarefa.id]">{{ tarefa.titulo }}</a>
+            <span class="font-mono text-detalhe texto-erro">
+              @if (tarefa.prazo; as prazo) {
+                prazo {{ formatarData(prazo) }},
+              }
+              faltam {{ tarefa.faltamMin | duracao }}
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (plano().semEstimativa.length > 0) {
+    <section aria-labelledby="titulo-sem-estimativa">
+      <h2 id="titulo-sem-estimativa" class="titulo-secao mb-2">sem-estimativa</h2>
+      <p class="mb-6 texto-suave">
+        Essas tarefas ficam de fora do cálculo até ganharem uma estimativa.
+      </p>
+      <ul class="border-b borda-linha">
+        @for (tarefa of plano().semEstimativa; track tarefa.id) {
+          <li class="border-t borda-linha py-4">
+            <a [routerLink]="['/tarefas', tarefa.id]">{{ tarefa.titulo }}</a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <details class="border-t borda-linha pt-4">
+    <summary class="cursor-pointer font-mono text-sm">horas por dia</summary>
+    <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-7">
+      @for (dia of ordemDias; track dia) {
+        <div>
+          <label class="rotulo" [for]="'horas-' + dia">{{ nomesDia[dia] }}</label>
+          <input
+            class="campo"
+            type="number"
+            min="0"
+            max="24"
+            step="0.5"
+            [id]="'horas-' + dia"
+            [value]="capacidade.horasPorDia()[dia]"
+            (change)="definirHoras(dia, $event)"
+          />
+        </div>
+      }
+    </div>
+  </details>
+</div>

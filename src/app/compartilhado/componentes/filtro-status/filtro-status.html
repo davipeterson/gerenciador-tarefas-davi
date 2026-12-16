@@ -1,0 +1,13 @@
+<div role="group" aria-label="Filtrar por status" class="inline-flex border borda-linha">
+  @for (opcao of opcoes; track opcao.valor) {
+    <button
+      type="button"
+      class="h-10 border-r borda-linha px-4 font-mono text-detalhe texto-suave transition-colors last:border-r-0 hover:texto-principal aria-pressed:bg-roxo-700 aria-pressed:text-branco"
+      [attr.aria-pressed]="valor === opcao.valor"
+      (click)="valorChange.emit(opcao.valor)"
+    >
+      {{ opcao.rotulo }} <span aria-hidden="true">{{ contagem[opcao.valor] }}</span>
+      <span class="sr-only">({{ contagem[opcao.valor] }})</span>
+    </button>
+  }
+</div>

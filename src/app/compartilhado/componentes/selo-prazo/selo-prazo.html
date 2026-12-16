@@ -1,0 +1,11 @@
+@switch (situacao) {
+  @case ('atrasada') {
+    <span class="font-mono text-detalhe texto-erro">{{ prazo | prazoRelativo: hoje }}</span>
+  }
+  @case ('vence-hoje') {
+    <span class="font-mono text-detalhe texto-destaque">{{ prazo | prazoRelativo: hoje }}</span>
+  }
+  @default {
+    <span class="font-mono text-detalhe texto-suave">{{ prazo | prazoRelativo: hoje }}</span>
+  }
+}
