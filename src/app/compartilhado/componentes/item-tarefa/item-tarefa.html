@@ -1,0 +1,45 @@
+<div
+  class="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-2 py-4 md:grid-cols-[auto_1fr_auto_auto] md:items-center"
+  [class.opacity-60]="tarefa.concluida"
+>
+  <input
+    type="checkbox"
+    class="mt-1 size-5 accent-roxo-700 md:mt-0"
+    [checked]="tarefa.concluida"
+    [attr.aria-label]="(tarefa.concluida ? 'Reabrir ' : 'Concluir ') + tarefa.titulo"
+    (change)="alternar.emit(tarefa.id)"
+  />
+
+  <div class="min-w-0">
+    <a
+      class="text-base font-medium break-words no-underline hover:underline"
+      [routerLink]="['/tarefas', tarefa.id]"
+      [class.line-through]="tarefa.concluida"
+    >
+      {{ tarefa.titulo }}
+    </a>
+    @if (tarefa.etiquetas.length > 0) {
+      <p class="mt-1 flex flex-wrap gap-x-3 font-mono text-detalhe texto-suave">
+        @for (etiqueta of tarefa.etiquetas; track etiqueta) {
+          <span>#{{ etiqueta }}</span>
+        }
+      </p>
+    }
+  </div>
+
+  <p
+    class="col-start-2 flex items-center gap-3 font-mono text-detalhe texto-suave md:col-start-auto"
+  >
+    <app-selo-prazo [prazo]="tarefa.prazo" />
+    <span>{{ rotuloPrioridade[tarefa.prioridade] }}</span>
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-contorno col-start-2 h-9 justify-self-start text-detalhe md:col-start-auto"
+    [attr.aria-label]="'Remover ' + tarefa.titulo"
+    (click)="remover.emit(tarefa.id)"
+  >
+    remover
+  </button>
+</div>
