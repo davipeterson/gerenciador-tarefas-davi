@@ -27,6 +27,15 @@
         }
       </dd>
 
+      <dt class="rotulo mb-0 border-b borda-linha py-4">estimativa</dt>
+      <dd class="border-b borda-linha py-4">
+        @if (t.estimativaMin !== null) {
+          {{ t.estimativaMin | duracao }}
+        } @else {
+          <span class="texto-suave">sem estimativa</span>
+        }
+      </dd>
+
       <dt class="rotulo mb-0 border-b borda-linha py-4">etiquetas</dt>
       <dd class="border-b borda-linha py-4 font-mono">
         @for (etiqueta of t.etiquetas; track etiqueta) {

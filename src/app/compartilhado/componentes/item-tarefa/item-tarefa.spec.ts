@@ -35,6 +35,18 @@ describe('ItemTarefa', () => {
     expect(elemento.textContent).toContain('alta');
   });
 
+  it('mostra a estimativa formatada só quando existe', async () => {
+    const resultado = Tarefa.criar({
+      titulo: 'Gravar o vídeo',
+      prioridade: Prioridade.Alta,
+      estimativaMin: 90,
+    });
+    if (!resultado.ok) throw new Error(resultado.erro);
+
+    expect((await montar(resultado.valor)).elemento.textContent).toContain('1h30');
+    expect((await montar(criarTarefa())).elemento.textContent).not.toMatch(/\dh|\dmin/);
+  });
+
   it('liga o título à rota de detalhe', async () => {
     const tarefa = criarTarefa();
     const { elemento } = await montar(tarefa);

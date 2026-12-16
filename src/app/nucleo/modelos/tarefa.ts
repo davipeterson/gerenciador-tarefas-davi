@@ -1,4 +1,4 @@
-import { normalizarEtiquetas, validarTitulo } from '../utils/tarefas';
+import { normalizarEtiquetas, validarEstimativa, validarTitulo } from '../utils/tarefas';
 import { Status, falha, sucesso } from './tipos';
 import type { DadosTarefa, DataISO, NovaTarefa, Prioridade, Resultado } from './tipos';
 
@@ -13,6 +13,7 @@ export class Tarefa {
   readonly prioridade: Prioridade;
   readonly prazo: DataISO | null;
   readonly etiquetas: readonly string[];
+  readonly estimativaMin: number | null;
   readonly status: Status;
 
   /** Privado: toda tarefa nasce por criar() ou restaurar(), então sempre tem título válido. */
@@ -23,12 +24,15 @@ export class Tarefa {
     this.prioridade = dados.prioridade;
     this.prazo = dados.prazo;
     this.etiquetas = dados.etiquetas;
+    this.estimativaMin = dados.estimativaMin;
     this.status = dados.status;
   }
 
   static criar(nova: NovaTarefa): Resultado<Tarefa> {
     const titulo = validarTitulo(nova.titulo);
     if (!titulo.ok) return falha(titulo.erro);
+    const estimativa = validarEstimativa(nova.estimativaMin ?? null);
+    if (!estimativa.ok) return falha(estimativa.erro);
 
     return sucesso(
       new Tarefa({
@@ -38,6 +42,7 @@ export class Tarefa {
         status: Status.Pendente,
         prazo: nova.prazo ?? null,
         etiquetas: normalizarEtiquetas((nova.etiquetas ?? []).join(' ')),
+        estimativaMin: estimativa.valor,
         criadaEm: new Date().toISOString(),
       }),
     );
@@ -65,6 +70,7 @@ export class Tarefa {
       status: this.status,
       prazo: this.prazo,
       etiquetas: this.etiquetas,
+      estimativaMin: this.estimativaMin,
       criadaEm: this.criadaEm,
     };
   }

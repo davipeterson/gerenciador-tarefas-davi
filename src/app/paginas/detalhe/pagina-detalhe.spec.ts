@@ -17,6 +17,7 @@ describe('PaginaDetalhe', () => {
       prioridade: Prioridade.Alta,
       prazo: '2026-12-15',
       etiquetas: ['asimov'],
+      estimativaMin: 45,
     });
     if (!resultado.ok) throw new Error(resultado.erro);
     id = resultado.valor.id;
@@ -37,6 +38,7 @@ describe('PaginaDetalhe', () => {
     expect(elemento.querySelector('h1')?.textContent).toContain('Gravar o vídeo');
     expect(elemento.textContent).toContain('15/12/2026');
     expect(elemento.textContent).toContain('#asimov');
+    expect(elemento.textContent).toContain('45min');
   });
 
   it('conclui a tarefa pelo botão', async () => {

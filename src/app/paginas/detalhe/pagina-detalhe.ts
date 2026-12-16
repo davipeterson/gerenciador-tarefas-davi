@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, Input, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { SeloPrazo } from '../../compartilhado/componentes/selo-prazo/selo-prazo';
+import { DuracaoPipe } from '../../compartilhado/pipes/duracao';
 import type { Tarefa } from '../../nucleo/modelos/tarefa';
 import { TarefasStore } from '../../nucleo/tarefas.store';
 import { ROTULO_PRIORIDADE } from '../../nucleo/utils/rotulos';
@@ -9,7 +10,7 @@ import { formatarData } from '../../nucleo/utils/tarefas';
 
 @Component({
   selector: 'app-pagina-detalhe',
-  imports: [DatePipe, RouterLink, SeloPrazo],
+  imports: [DatePipe, DuracaoPipe, RouterLink, SeloPrazo],
   templateUrl: './pagina-detalhe.html',
 })
 export class PaginaDetalhe {

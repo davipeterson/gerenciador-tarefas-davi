@@ -41,6 +41,21 @@ describe('Tarefa', () => {
     expect(concluida.alternarStatus().status).toBe(Status.Pendente);
   });
 
+  it('guarda a estimativa e recusa valores fora do intervalo', () => {
+    const boa = Tarefa.criar({
+      titulo: 'Estudar',
+      prioridade: Prioridade.Media,
+      estimativaMin: 90,
+    });
+    expect(boa.ok && boa.valor.estimativaMin).toBe(90);
+
+    for (const ruim of [0, -5, 1.5, 1441]) {
+      expect(
+        Tarefa.criar({ titulo: 'Estudar', prioridade: Prioridade.Media, estimativaMin: ruim }).ok,
+      ).toBe(false);
+    }
+  });
+
   it('vai e volta do JSON sem perder dados', () => {
     const resultado = Tarefa.criar({
       titulo: 'Entregar semana 5',

@@ -1,4 +1,4 @@
-import { ehDataISO } from '../utils/tarefas';
+import { ehDataISO, ehEstimativa } from '../utils/tarefas';
 import { Prioridade, Status } from './tipos';
 import type { DadosTarefa } from './tipos';
 
@@ -28,6 +28,7 @@ export function ehDadosTarefa(valor: unknown): valor is DadosTarefa {
     ehPrioridade(valor.prioridade) &&
     ehStatus(valor.status) &&
     (valor.prazo === null || ehDataISO(valor.prazo)) &&
-    ehListaDeTexto(valor.etiquetas)
+    ehListaDeTexto(valor.etiquetas) &&
+    (valor.estimativaMin === null || ehEstimativa(valor.estimativaMin))
   );
 }
