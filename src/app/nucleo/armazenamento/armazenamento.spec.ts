@@ -41,6 +41,7 @@ describe('ArmazenamentoLocal', () => {
       { ...tarefaValida, etiquetas: [1] },
       { ...tarefaValida, estimativaMin: 0 },
       { ...tarefaValida, estimativaMin: 'muito' },
+      { ...tarefaValida, dia: '2026-13-01' },
       'texto solto',
     ];
     localStorage.setItem(CHAVE, JSON.stringify([tarefaValida, ...invalidos]));

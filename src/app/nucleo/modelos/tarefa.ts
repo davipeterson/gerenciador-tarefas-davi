@@ -3,7 +3,7 @@ import { Status, falha, sucesso } from './tipos';
 import type { DadosTarefa, DataISO, NovaTarefa, Prioridade, Resultado } from './tipos';
 
 /**
- * Imutável: alternarStatus() devolve uma nova Tarefa. O Signal só avisa a tela
+ * Imutável: alternarStatus() e moverPara() devolvem uma nova Tarefa. O Signal só avisa a tela
  * quando a referência muda, e uma tarefa alterada no lugar passaria despercebida.
  */
 export class Tarefa {
@@ -14,6 +14,7 @@ export class Tarefa {
   readonly prazo: DataISO | null;
   readonly etiquetas: readonly string[];
   readonly estimativaMin: number | null;
+  readonly dia: DataISO | null;
   readonly status: Status;
 
   /** Privado: toda tarefa nasce por criar() ou restaurar(), então sempre tem título válido. */
@@ -25,6 +26,7 @@ export class Tarefa {
     this.prazo = dados.prazo;
     this.etiquetas = dados.etiquetas;
     this.estimativaMin = dados.estimativaMin;
+    this.dia = dados.dia ?? null;
     this.status = dados.status;
   }
 
@@ -62,6 +64,10 @@ export class Tarefa {
     return new Tarefa({ ...this.toJSON(), status });
   }
 
+  moverPara(dia: DataISO | null): Tarefa {
+    return new Tarefa({ ...this.toJSON(), dia });
+  }
+
   toJSON(): DadosTarefa {
     return {
       id: this.id,
@@ -71,6 +77,7 @@ export class Tarefa {
       prazo: this.prazo,
       etiquetas: this.etiquetas,
       estimativaMin: this.estimativaMin,
+      dia: this.dia,
       criadaEm: this.criadaEm,
     };
   }
