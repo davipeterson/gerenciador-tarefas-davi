@@ -1,19 +1,18 @@
-<form class="grid gap-4 md:grid-cols-5" novalidate (submit)="enviar($event)">
+<form class="grid gap-4 md:grid-cols-5" novalidate [formGroup]="form" (ngSubmit)="enviar()">
   <div class="md:col-span-5">
     <label class="rotulo" for="campo-titulo">título</label>
     <input
       id="campo-titulo"
-      name="titulo"
       type="text"
       class="campo"
       autocomplete="off"
       placeholder="O que precisa ser feito?"
       aria-describedby="erro-titulo"
-      [attr.aria-invalid]="erro() ? 'true' : null"
-      [(ngModel)]="titulo"
+      [attr.aria-invalid]="erro('titulo') ? 'true' : null"
+      formControlName="titulo"
     />
     <p id="erro-titulo" class="mt-2 text-apoio texto-erro" role="alert">
-      @if (erro(); as mensagem) {
+      @if (erro('titulo'); as mensagem) {
         {{ mensagem }}
       }
     </p>
@@ -21,7 +20,7 @@
 
   <div>
     <label class="rotulo" for="campo-prioridade">prioridade</label>
-    <select id="campo-prioridade" name="prioridade" class="campo" [(ngModel)]="prioridade">
+    <select id="campo-prioridade" class="campo" formControlName="prioridade">
       @for (opcao of prioridades; track opcao.valor) {
         <option class="text-tinta-950" [ngValue]="opcao.valor">{{ opcao.rotulo }}</option>
       }
@@ -30,19 +29,18 @@
 
   <div>
     <label class="rotulo" for="campo-prazo">prazo</label>
-    <input id="campo-prazo" name="prazo" type="date" class="campo" [(ngModel)]="prazo" />
+    <input id="campo-prazo" type="date" class="campo" formControlName="prazo" />
   </div>
 
   <div>
     <label class="rotulo" for="campo-etiquetas">etiquetas</label>
     <input
       id="campo-etiquetas"
-      name="etiquetas"
       type="text"
       class="campo"
       autocomplete="off"
       placeholder="faculdade asimov"
-      [(ngModel)]="etiquetas"
+      formControlName="etiquetas"
     />
   </div>
 
@@ -50,7 +48,6 @@
     <label class="rotulo" for="campo-estimativa">estimativa (min)</label>
     <input
       id="campo-estimativa"
-      name="estimativa"
       type="number"
       inputmode="numeric"
       min="1"
@@ -58,11 +55,11 @@
       class="campo"
       placeholder="90"
       aria-describedby="erro-estimativa"
-      [attr.aria-invalid]="erroEstimativa() ? 'true' : null"
-      [(ngModel)]="estimativa"
+      [attr.aria-invalid]="erro('estimativa') ? 'true' : null"
+      formControlName="estimativa"
     />
     <p id="erro-estimativa" class="mt-2 text-apoio texto-erro" role="alert">
-      @if (erroEstimativa(); as mensagem) {
+      @if (erro('estimativa'); as mensagem) {
         {{ mensagem }}
       }
     </p>
