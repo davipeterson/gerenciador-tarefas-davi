@@ -1,0 +1,19 @@
+<p role="status">
+  @switch (estado.tipo) {
+    @case ('pronto') {
+      feriados nacionais carregados: neles não há horas disponíveis
+    }
+    @case ('erro') {
+      <span class="texto-erro">Não deu para buscar os feriados.</span>
+      {{ estado.mensagem }}
+    }
+    @default {
+      buscando os feriados...
+    }
+  }
+</p>
+@if (estado.tipo === 'erro') {
+  <button type="button" class="btn btn-contorno h-9 text-detalhe" (click)="tentarDeNovo.emit()">
+    tentar de novo
+  </button>
+}
