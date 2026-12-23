@@ -6,10 +6,10 @@ import { DuracaoPipe } from '../../compartilhado/pipes/duracao';
 import { AgendaService } from '../../nucleo/agenda.service';
 import { CapacidadeStore } from '../../nucleo/capacidade.store';
 import { FeriadosService } from '../../nucleo/feriados.service';
-import type { DataISO } from '../../nucleo/modelos/tipos';
 import { TarefasStore } from '../../nucleo/tarefas.store';
 import { planejar } from '../../nucleo/utils/carga';
-import { diaDaSemana, NOMES_DIA_SEMANA } from '../../nucleo/utils/datas';
+import { NOMES_DIA_SEMANA } from '../../nucleo/utils/datas';
+import { rotuloDoDia } from '../../nucleo/utils/rotulos';
 import { formatarData, hojeISO } from '../../nucleo/utils/tarefas';
 
 const DIAS_NA_TELA = 7;
@@ -29,6 +29,7 @@ export class PaginaSemana {
   protected readonly nomesDia = NOMES_DIA_SEMANA;
   protected readonly ordemDias = [1, 2, 3, 4, 5, 6, 0];
   protected readonly formatarData = formatarData;
+  protected readonly rotuloDoDia = rotuloDoDia;
 
   protected readonly plano = computed(() =>
     planejar(this.store.tarefas(), this.hoje, (data) => this.agenda.minutosDoDia(data)),
@@ -42,14 +43,6 @@ export class PaginaSemana {
 
   constructor() {
     this.feriados.carregar();
-  }
-
-  protected nomeDoDia(data: DataISO): string {
-    return this.nomesDia[diaDaSemana(data)] ?? '';
-  }
-
-  protected rotuloDia(data: DataISO): string {
-    return `${this.nomeDoDia(data)} ${formatarData(data).slice(0, 5)}`;
   }
 
   protected definirHoras(dia: number, evento: Event): void {

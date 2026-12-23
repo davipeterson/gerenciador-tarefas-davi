@@ -1,0 +1,55 @@
+@if (dia; as d) {
+  <h3 class="font-mono text-detalhe">{{ titulo }}</h3>
+  <app-barra-carga class="mt-3" [alocadoMin]="d.ocupadoMin" [capacidadeMin]="d.capacidadeMin" />
+  <p class="min-h-12 py-1 font-mono text-detalhe">
+    @switch (encaixe) {
+      @case ('cabe') {
+        <span class="texto-destaque">cabe aqui</span>
+      }
+      @case ('estoura') {
+        <span class="texto-erro">estoura o dia</span>
+      }
+      @case ('depois-do-prazo') {
+        <span class="texto-erro">passa do prazo</span>
+      }
+      @default {
+        @if (d.ocupadoMin > d.capacidadeMin) {
+          <span class="texto-erro">
+            {{ d.ocupadoMin - d.capacidadeMin | duracao }} além do dia
+          </span>
+        }
+        @if (feriado) {
+          <span class="block texto-destaque">{{ feriado }}</span>
+        }
+      }
+    }
+  </p>
+}
+
+<ul
+  cdkDropList
+  cdkDropListSortingDisabled
+  class="grid min-h-24 flex-1 content-start gap-2"
+  [class.sm:grid-cols-2]="dia === null"
+  [class.lg:grid-cols-4]="dia === null"
+  [attr.aria-label]="'Tarefas: ' + titulo"
+  (cdkDropListDropped)="soltar($event)"
+>
+  @for (tarefa of tarefas; track tarefa.id) {
+    <li
+      cdkDrag
+      class="cursor-grab list-none active:cursor-grabbing"
+      [cdkDragData]="tarefa"
+      [cdkDragStartDelay]="esperaParaArrastar"
+      (cdkDragStarted)="arrastar.emit(tarefa)"
+      (cdkDragEnded)="arrastar.emit(null)"
+    >
+      <app-cartao-tarefa
+        [tarefa]="tarefa"
+        [opcoes]="opcoes"
+        [dia]="dia?.data ?? null"
+        (mover)="mover.emit({ id: tarefa.id, para: $event })"
+      />
+    </li>
+  }
+</ul>
