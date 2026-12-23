@@ -33,10 +33,6 @@ describe('planejar', () => {
       ['Lista de exercícios', 60],
     ]);
     expect(plano.cabe).toBe(true);
-    expect(plano.tarefas.map((resultado) => resultado.terminaEm)).toEqual([
-      '2026-12-16',
-      '2026-12-16',
-    ]);
   });
 
   it('avisa quanto falta quando a tarefa termina depois do prazo', () => {
@@ -45,7 +41,7 @@ describe('planejar', () => {
     const plano = planejar([a], HOJE, sempre(60));
 
     expect(plano.cabe).toBe(false);
-    expect(plano.tarefas[0]).toMatchObject({ cabe: false, faltamMin: 30, terminaEm: '2026-12-16' });
+    expect(plano.tarefas[0]).toMatchObject({ cabe: false, faltamMin: 30 });
   });
 
   it('nunca cabe uma tarefa cujo prazo já passou', () => {

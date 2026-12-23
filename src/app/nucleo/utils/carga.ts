@@ -22,8 +22,6 @@ export interface ResultadoTarefa {
   readonly titulo: string;
   readonly prazo: DataISO | null;
   readonly estimativaMin: number;
-  /** Último dia em que a tarefa recebe tempo, ou null se nem no horizonte ela coube. */
-  readonly terminaEm: DataISO | null;
   readonly cabe: boolean;
   /** Minutos que só aparecem depois do prazo. */
   readonly faltamMin: number;
@@ -79,7 +77,6 @@ export function planejar(
     const estimativaMin = tarefa.estimativaMin ?? 0;
     let faltaMin = estimativaMin;
     let faltamMin = 0;
-    let terminaEm: DataISO | null = null;
 
     for (const dia of dias) {
       if (faltaMin === 0) break;
@@ -89,7 +86,6 @@ export function planejar(
       dia.restanteMin -= minutos;
       dia.itens.push({ id: tarefa.id, titulo: tarefa.titulo, minutos });
       faltaMin -= minutos;
-      terminaEm = dia.data;
       if (tarefa.prazo !== null && dia.data > tarefa.prazo) faltamMin += minutos;
     }
 
@@ -99,7 +95,6 @@ export function planejar(
       titulo: tarefa.titulo,
       prazo: tarefa.prazo,
       estimativaMin,
-      terminaEm,
       cabe: faltamMin === 0,
       faltamMin,
     };

@@ -10,8 +10,6 @@ export interface Filtros {
   busca: string;
 }
 
-export const FILTROS_INICIAIS: Filtros = { status: 'todas', etiqueta: null, busca: '' };
-
 interface Filtravel {
   status: Status;
   titulo: string;

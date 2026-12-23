@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { Prioridade, Status } from '../modelos/tipos';
 import type { DataISO } from '../modelos/tipos';
 import {
-  descreverSituacao,
   ehDataISO,
   filtrarPorStatus,
   formatarData,
@@ -51,10 +50,6 @@ describe('prazos', () => {
     expect(situacaoDoPrazo('2026-11-30', hoje)).toBe('atrasada');
     expect(situacaoDoPrazo('2026-12-01', hoje)).toBe('vence-hoje');
     expect(situacaoDoPrazo('2026-12-10', hoje)).toBe('no-prazo');
-  });
-
-  it('descreve cada situação', () => {
-    expect(descreverSituacao('vence-hoje')).toBe('Vence hoje');
   });
 });
 

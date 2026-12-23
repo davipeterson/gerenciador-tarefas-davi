@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import type { DataISO } from './modelos/tipos';
 import { diaDaSemana } from './utils/datas';
 
@@ -31,7 +31,6 @@ function lerSalvo(): number[] {
 export class CapacidadeStore {
   private readonly _horasPorDia = signal<readonly number[]>(lerSalvo());
   readonly horasPorDia = this._horasPorDia.asReadonly();
-  readonly totalSemanaH = computed(() => this._horasPorDia().reduce((soma, h) => soma + h, 0));
 
   definir(diaDaSemanaIdx: number, horas: number): void {
     if (!Number.isInteger(diaDaSemanaIdx) || diaDaSemanaIdx < 0 || diaDaSemanaIdx > 6) return;
