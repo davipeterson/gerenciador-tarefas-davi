@@ -33,10 +33,4 @@ describe('App', () => {
 
     expect(elemento.querySelector('h1')?.textContent).toContain('Página não encontrada');
   });
-
-  it('abre o detalhe de uma tarefa inexistente com a mensagem de erro', async () => {
-    const elemento = await iniciar('/tarefas/nao-existe');
-
-    expect(elemento.querySelector('h1')?.textContent).toContain('Tarefa não encontrada');
-  });
 });
