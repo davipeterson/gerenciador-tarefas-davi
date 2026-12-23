@@ -49,7 +49,7 @@ jobs:
       - name: Criar uma pasta por rota medida (o servidor do Lighthouse e estatico)
         run: |
           pasta=dist/gerenciador-tarefas-davi/browser
-          for rota in tarefas semana; do
+          for rota in tarefas quadro semana; do
             mkdir -p "$pasta/$rota"
             cp "$pasta/index.html" "$pasta/$rota/index.html"
           done
