@@ -9,10 +9,10 @@ import { AgendaService } from '../../nucleo/agenda.service';
 import { FeriadosService } from '../../nucleo/feriados.service';
 import type { Tarefa } from '../../nucleo/modelos/tarefa';
 import { TarefasStore } from '../../nucleo/tarefas.store';
-import { NOMES_DIA_SEMANA, diaDaSemana } from '../../nucleo/utils/datas';
 import { avaliarEncaixe, montarQuadro } from '../../nucleo/utils/quadro';
 import type { DiaDoQuadro, Encaixe } from '../../nucleo/utils/quadro';
-import { formatarData, hojeISO } from '../../nucleo/utils/tarefas';
+import { rotuloDoDia } from '../../nucleo/utils/rotulos';
+import { hojeISO } from '../../nucleo/utils/tarefas';
 
 @Component({
   selector: 'app-pagina-quadro',
@@ -31,10 +31,7 @@ export class PaginaQuadro {
     montarQuadro(this.store.tarefas(), this.hoje, (data) => this.agenda.minutosDoDia(data)),
   );
   protected readonly opcoes = computed<OpcaoDeDia[]>(() =>
-    this.quadro().dias.map(({ data }) => ({
-      valor: data,
-      rotulo: `${NOMES_DIA_SEMANA[diaDaSemana(data)] ?? ''} ${formatarData(data).slice(0, 5)}`,
-    })),
+    this.quadro().dias.map(({ data }) => ({ valor: data, rotulo: rotuloDoDia(data) })),
   );
 
   constructor() {
