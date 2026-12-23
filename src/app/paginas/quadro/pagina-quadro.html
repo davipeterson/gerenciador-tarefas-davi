@@ -1,0 +1,62 @@
+<div class="grid gap-8 px-pagina py-8">
+  <header class="flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <h1 class="titulo-display text-titulo">Quadro da semana</h1>
+      <p class="mt-4 max-w-prose texto-suave">
+        Arraste cada tarefa para o dia em que você vai fazer. Enquanto você arrasta, os dias avisam
+        se ela cabe.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-contorno h-9 text-detalhe disabled:opacity-40"
+      [disabled]="!store.podeDesfazer()"
+      (click)="store.desfazer()"
+    >
+      desfazer
+    </button>
+  </header>
+
+  <div class="grid gap-8" cdkDropListGroup>
+    <section aria-labelledby="titulo-sem-dia">
+      <h2 id="titulo-sem-dia" class="titulo-secao mb-4">sem-dia</h2>
+      @if (store.contagem().pendente === 0) {
+        <p class="texto-suave">
+          Nenhuma tarefa pendente. <a routerLink="/tarefas">Criar uma tarefa</a>
+        </p>
+      }
+      <app-coluna-dia
+        class="border border-dashed borda-linha p-3"
+        titulo="sem dia"
+        [tarefas]="quadro().semDia"
+        [opcoes]="opcoes()"
+        (mover)="mover($event)"
+        (arrastar)="arrastada.set($event)"
+      />
+    </section>
+
+    <section aria-labelledby="titulo-dias">
+      <h2 id="titulo-dias" class="titulo-secao mb-2">proximos-7-dias</h2>
+      <app-aviso-feriados
+        class="mb-4"
+        [estado]="feriados.estado()"
+        (tentarDeNovo)="feriados.carregar()"
+      />
+      <div class="grid border-t border-l borda-linha sm:grid-cols-2 lg:grid-cols-7">
+        @for (dia of quadro().dias; track dia.data; let indice = $index) {
+          <app-coluna-dia
+            class="min-w-0 border-r border-b borda-linha p-3"
+            [titulo]="opcoes()[indice]?.rotulo ?? ''"
+            [dia]="dia"
+            [tarefas]="dia.tarefas"
+            [opcoes]="opcoes()"
+            [feriado]="feriados.nomeDoFeriado(dia.data)"
+            [encaixe]="encaixeEm(dia)"
+            (mover)="mover($event)"
+            (arrastar)="arrastada.set($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</div>

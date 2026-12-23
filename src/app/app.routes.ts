@@ -15,6 +15,11 @@ export const routes: Routes = [
     title: 'Detalhe da tarefa | Gerenciador',
   },
   {
+    path: 'quadro',
+    loadComponent: () => import('./paginas/quadro/pagina-quadro').then((m) => m.PaginaQuadro),
+    title: 'Quadro da semana | Gerenciador',
+  },
+  {
     path: 'semana',
     loadComponent: () => import('./paginas/semana/pagina-semana').then((m) => m.PaginaSemana),
     title: 'A semana cabe? | Gerenciador',
