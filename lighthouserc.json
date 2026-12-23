@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist/gerenciador-tarefas-davi/browser",
-      "url": ["http://localhost/tarefas/", "http://localhost/semana/"],
+      "url": ["http://localhost/tarefas/", "http://localhost/quadro/", "http://localhost/semana/"],
       "numberOfRuns": 3
     },
     "assert": {

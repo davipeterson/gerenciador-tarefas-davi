@@ -1,0 +1,32 @@
+<a
+  draggable="false"
+  class="block text-apoio break-words texto-principal"
+  [routerLink]="['/tarefas', tarefa.id]"
+>
+  {{ tarefa.titulo }}
+</a>
+<p class="mt-2 font-mono text-detalhe texto-suave">
+  @if (tarefa.estimativaMin !== null) {
+    {{ tarefa.estimativaMin | duracao }}
+  } @else {
+    sem estimativa
+  }
+</p>
+@if (passaDoPrazo(tarefa, dia)) {
+  <p class="font-mono text-detalhe texto-erro">passa do prazo</p>
+} @else if (tarefa.prazo !== null) {
+  <app-selo-prazo [prazo]="tarefa.prazo" />
+}
+<label class="sr-only" [for]="'dia-' + tarefa.id">Dia de {{ tarefa.titulo }}</label>
+<select
+  class="mt-3 w-full border borda-linha bg-transparent px-1 py-1.5 font-mono text-detalhe texto-principal"
+  [id]="'dia-' + tarefa.id"
+  (change)="escolher($event)"
+>
+  <option class="text-tinta-950" value="" [selected]="dia === null">sem dia</option>
+  @for (opcao of opcoes; track opcao.valor) {
+    <option class="text-tinta-950" [value]="opcao.valor" [selected]="opcao.valor === dia">
+      {{ opcao.rotulo }}
+    </option>
+  }
+</select>

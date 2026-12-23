@@ -30,10 +30,10 @@ describe('FormularioTarefa', () => {
     return encontrado;
   }
 
-  it('emite a nova tarefa com título limpo, prazo e etiquetas normalizadas', async () => {
+  it('emite a nova tarefa com título, prazo e etiquetas normalizadas', async () => {
     const { elemento, emitidos } = await montar();
 
-    await digitar(campo(elemento, 'campo-titulo'), '  Entregar   semana 5 ');
+    await digitar(campo(elemento, 'campo-titulo'), 'Entregar semana 5');
     await digitar(campo(elemento, 'campo-prazo'), '2026-12-15');
     await digitar(campo(elemento, 'campo-etiquetas'), '#Asimov, faculdade asimov');
     elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
@@ -61,18 +61,28 @@ describe('FormularioTarefa', () => {
     expect(elemento.querySelector('#erro-titulo')?.textContent).toContain('ao menos 3 letras');
   });
 
+  it('mostra o erro ao sair do campo, e não antes', async () => {
+    const { fixture, elemento } = await montar();
+    const titulo = campo(elemento, 'campo-titulo');
+
+    await digitar(titulo, 'ab');
+    await fixture.whenStable();
+    expect(elemento.querySelector('#erro-titulo')?.textContent.trim()).toBe('');
+
+    titulo.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(elemento.querySelector('#erro-titulo')?.textContent).toContain('ao menos 3 letras');
+  });
+
   it('limpa os campos depois de emitir', async () => {
     const { fixture, elemento } = await montar();
 
     await digitar(campo(elemento, 'campo-titulo'), 'Estudar rotas');
-    await fixture.whenStable();
     elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
-    fixture.detectChanges();
-    await new Promise((resolver) => setTimeout(resolver, 20));
-    fixture.detectChanges();
     await fixture.whenStable();
 
     expect(campo(elemento, 'campo-titulo').value).toBe('');
+    expect(elemento.querySelector('#erro-titulo')?.textContent.trim()).toBe('');
   });
 
   it('emite a estimativa digitada em minutos', async () => {

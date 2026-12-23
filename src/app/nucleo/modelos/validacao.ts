@@ -29,6 +29,7 @@ export function ehDadosTarefa(valor: unknown): valor is DadosTarefa {
     ehStatus(valor.status) &&
     (valor.prazo === null || ehDataISO(valor.prazo)) &&
     ehListaDeTexto(valor.etiquetas) &&
-    (valor.estimativaMin === null || ehEstimativa(valor.estimativaMin))
+    (valor.estimativaMin === null || ehEstimativa(valor.estimativaMin)) &&
+    (valor.dia === undefined || valor.dia === null || ehDataISO(valor.dia))
   );
 }

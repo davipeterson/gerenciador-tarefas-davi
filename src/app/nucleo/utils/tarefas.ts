@@ -60,21 +60,6 @@ export function situacaoDoPrazo(prazo: DataISO | null, hoje: DataISO): SituacaoP
   return 'no-prazo';
 }
 
-export function descreverSituacao(situacao: SituacaoPrazo): string {
-  switch (situacao) {
-    case 'sem-prazo':
-      return 'Sem prazo';
-    case 'atrasada':
-      return 'Atrasada';
-    case 'vence-hoje':
-      return 'Vence hoje';
-    case 'no-prazo':
-      return 'No prazo';
-    default:
-      return garantirExaustivo(situacao);
-  }
-}
-
 export function filtrarPorStatus<T extends { status: Status }>(
   itens: readonly T[],
   status: Status,

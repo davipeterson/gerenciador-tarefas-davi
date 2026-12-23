@@ -4,7 +4,7 @@ import { inverter } from './historico/acoes';
 import type { Acao } from './historico/acoes';
 import { Pilha } from './historico/pilha';
 import { Tarefa } from './modelos/tarefa';
-import type { NovaTarefa, Resultado } from './modelos/tipos';
+import type { DataISO, NovaTarefa, Resultado } from './modelos/tipos';
 import { listarEtiquetas } from './utils/filtros';
 import { garantirExaustivo } from './utils/tarefas';
 
@@ -45,6 +45,13 @@ export class TarefasStore {
   alternarStatus(id: string): boolean {
     if (this.buscar(id) === undefined) return false;
     this.registrar({ tipo: 'alternar-status', id });
+    return true;
+  }
+
+  mover(id: string, para: DataISO | null): boolean {
+    const tarefa = this.buscar(id);
+    if (tarefa === undefined || tarefa.dia === para) return false;
+    this.registrar({ tipo: 'mover', id, de: tarefa.dia, para });
     return true;
   }
 
@@ -97,6 +104,11 @@ export class TarefasStore {
       case 'alternar-status':
         this.lista.update((tarefas) =>
           tarefas.map((tarefa) => (tarefa.id === acao.id ? tarefa.alternarStatus() : tarefa)),
+        );
+        break;
+      case 'mover':
+        this.lista.update((tarefas) =>
+          tarefas.map((tarefa) => (tarefa.id === acao.id ? tarefa.moverPara(acao.para) : tarefa)),
         );
         break;
       default:

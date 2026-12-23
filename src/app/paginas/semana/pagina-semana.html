@@ -23,11 +23,19 @@
 
   <section aria-labelledby="titulo-dias">
     <h2 id="titulo-dias" class="titulo-secao mb-6">proximos-7-dias</h2>
+    <app-aviso-feriados
+      class="mb-4"
+      [estado]="feriados.estado()"
+      (tentarDeNovo)="feriados.carregar()"
+    />
     <ol class="grid gap-px border-y borda-linha md:grid-cols-7 md:border-x">
       @for (dia of semana(); track dia.data) {
         <li class="grid content-start gap-3 border-b borda-linha p-3 md:border-b-0">
-          <h3 class="font-mono text-detalhe">{{ rotuloDia(dia.data) }}</h3>
+          <h3 class="font-mono text-detalhe">{{ rotuloDoDia(dia.data) }}</h3>
           <app-barra-carga [alocadoMin]="dia.alocadoMin" [capacidadeMin]="dia.capacidadeMin" />
+          @if (feriados.nomeDoFeriado(dia.data); as nome) {
+            <p class="text-apoio texto-destaque">{{ nome }}</p>
+          }
           <ul class="grid gap-2 text-apoio">
             @for (item of dia.itens; track item.id) {
               <li class="break-words">

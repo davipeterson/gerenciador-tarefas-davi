@@ -86,6 +86,18 @@ describe('TarefasStore', () => {
     expect(store.podeRefazer()).toBe(true);
   });
 
+  it('move para um dia, ignora o mesmo dia e desfaz a mudança', () => {
+    const id = criar(store, 'Estudar RxJS');
+
+    expect(store.mover(id, '2026-12-28')).toBe(true);
+    expect(store.mover(id, '2026-12-28')).toBe(false);
+    store.mover(id, '2026-12-29');
+    store.desfazer();
+    expect(store.buscar(id)?.dia).toBe('2026-12-28');
+    store.desfazer();
+    expect(store.buscar(id)?.dia).toBeNull();
+  });
+
   it('limpa o refazer quando uma ação nova acontece', () => {
     criar(store, 'Primeira tarefa');
     store.desfazer();

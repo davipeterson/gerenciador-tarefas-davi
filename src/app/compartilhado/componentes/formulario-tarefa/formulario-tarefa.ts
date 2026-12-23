@@ -1,67 +1,52 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Prioridade } from '../../../nucleo/modelos/tipos';
 import type { NovaTarefa } from '../../../nucleo/modelos/tipos';
 import { ROTULO_PRIORIDADE } from '../../../nucleo/utils/rotulos';
-import {
-  ehDataISO,
-  normalizarEtiquetas,
-  validarEstimativa,
-  validarTitulo,
-} from '../../../nucleo/utils/tarefas';
+import { ehDataISO, normalizarEtiquetas } from '../../../nucleo/utils/tarefas';
+import { estimativaValida, tituloValido } from './validadores';
 
 @Component({
   selector: 'app-formulario-tarefa',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './formulario-tarefa.html',
 })
 export class FormularioTarefa {
+  private readonly fb = inject(NonNullableFormBuilder);
+
   @Output() criar = new EventEmitter<NovaTarefa>();
 
-  protected readonly titulo = signal('');
-  protected readonly prioridade = signal(Prioridade.Media);
-  protected readonly prazo = signal('');
-  protected readonly etiquetas = signal('');
-  protected readonly estimativa = signal<number | null>(null);
-  protected readonly erro = signal<string | null>(null);
-  protected readonly erroEstimativa = signal<string | null>(null);
+  protected readonly form = this.fb.group({
+    titulo: ['', tituloValido],
+    prioridade: [Prioridade.Media],
+    prazo: [''],
+    etiquetas: [''],
+    estimativa: [null as number | null, estimativaValida],
+  });
 
   protected readonly prioridades = [Prioridade.Alta, Prioridade.Media, Prioridade.Baixa].map(
     (valor) => ({ valor, rotulo: ROTULO_PRIORIDADE[valor] }),
   );
 
-  protected enviar(evento: Event): void {
-    evento.preventDefault();
-
-    const titulo = validarTitulo(this.titulo());
-    if (!titulo.ok) {
-      this.erro.set(titulo.erro);
-      return;
-    }
-
-    const estimativa = validarEstimativa(this.estimativa());
-    if (!estimativa.ok) {
-      this.erroEstimativa.set(estimativa.erro);
-      return;
-    }
-
-    const prazo = this.prazo();
-    this.criar.emit({
-      titulo: titulo.valor,
-      prioridade: this.prioridade(),
-      prazo: ehDataISO(prazo) ? prazo : null,
-      etiquetas: normalizarEtiquetas(this.etiquetas()),
-      estimativaMin: estimativa.valor,
-    });
-    this.limpar();
+  protected erro(campo: 'titulo' | 'estimativa'): string | null {
+    const controle = this.form.controls[campo];
+    return controle.touched ? (controle.getError('mensagem') as string | null) : null;
   }
 
-  private limpar(): void {
-    this.titulo.set('');
-    this.prazo.set('');
-    this.etiquetas.set('');
-    this.estimativa.set(null);
-    this.erro.set(null);
-    this.erroEstimativa.set(null);
+  protected enviar(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const { titulo, prioridade, prazo, etiquetas, estimativa } = this.form.getRawValue();
+    this.criar.emit({
+      titulo,
+      prioridade,
+      prazo: ehDataISO(prazo) ? prazo : null,
+      etiquetas: normalizarEtiquetas(etiquetas),
+      estimativaMin: estimativa,
+    });
+    this.form.reset({ prioridade });
   }
 }

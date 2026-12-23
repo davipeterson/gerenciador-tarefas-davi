@@ -24,6 +24,8 @@ export interface DadosTarefa {
   readonly etiquetas: readonly string[];
   /** Tempo estimado em minutos. Sem estimativa, a tarefa fica fora do cálculo de carga. */
   readonly estimativaMin: number | null;
+  /** Dia em que a pessoa pretende fazer a tarefa. Opcional: as salvas na semana 5 não têm. */
+  readonly dia?: DataISO | null;
   readonly criadaEm: string;
 }
 
